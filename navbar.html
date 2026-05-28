@@ -1,0 +1,18 @@
+<div style="background-color:#333; padding:10px; color:white; display:flex; justify-content:space-between;">
+    <div>
+        <a href="/dashboard" style="color:white; text-decoration:none;">Home</a>
+    </div>
+
+    <div>
+        {% if session.get('username') %}
+            <a href="/profile" style="color:white; text-decoration:none;">
+                👤 {{ session.username }}
+            </a>
+            | <a href="/profile" style="color:white;">Profile</a>
+            | <a href="/logout" style="color:white;">Logout</a>
+        {% else %}
+            <a href="/login" style="color:white;">Login</a>
+            | <a href="/register" style="color:white;">Register</a>
+        {% endif %}
+    </div>
+</div>

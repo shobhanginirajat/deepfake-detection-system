@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar include -->
+    {% include 'navbar.html' %}
+
+<div class="main-wrapper">
+    <div class="card">
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages() %} 
+        {% if messages %}
+        <div class="msg">
+            {% for message in messages %}
+            <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <h1>Login</h1>
+
+        <form method="POST" action="/login">
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            
+            <div class="remember-box">
+                <input type="checkbox" id="remember">
+                <label for="remember">Remember Me</label>
+            </div><br>
+
+            <!-- Only one login button -->
+            <button type="submit" class="btn">Login</button>
+        </form>
+
+        <p><a href="/register">Register as new user</a></p>
+        <p><a href="#">Forgot your password?</a></p>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

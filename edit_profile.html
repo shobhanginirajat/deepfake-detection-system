@@ -1,0 +1,20 @@
+{% include 'navbar.html' %}
+
+<div class="main-wrapper">
+    <div class="card">
+
+        <h2>Edit Profile</h2>
+
+        <form method="POST">
+
+            <input type="text" name="phone" value="{{ user.phone }}" placeholder="Phone" required>
+            <input type="date" name="birth_date" value="{{ user.birth_date }}" required>
+            <input type="email" name="email" value="{{ user.email }}" required>
+            <input type="password" name="password" value="{{ user.password }}" required>
+
+            <button type="submit" class="btn">Save Changes</button>
+
+        </form>
+
+    </div>
+</div>

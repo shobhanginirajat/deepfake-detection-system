@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deepfake Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<a href="/profile">
+    <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+         style="width:40px; height:40px; border-radius:50%; position:absolute; top:20px; left:20px; cursor:pointer;">
+</a>
+<div class="sidebar">
+
+    <!-- PROFILE -->
+    <div class="profile-section">
+        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="profile-pic">
+        <div class="profile-name">
+            {{ session.get('username', 'USER') }}
+        </div>
+    </div>
+
+    <!-- MENU -->
+    <a href="/" class="menu-item">HOME</a>
+    <a href="/image" class="menu-item">TOOLS</a>
+    <a href="/about" class="menu-item">ABOUT</a>
+    <a href="/profile" class="menu-item">PROFILE</a>
+    <a href="/logout" class="menu-item">LOGOUT</a>
+    <a href="/register" class="menu-item"> REGISTER</a>
+
+</div>
+
+
+<!-- MAIN -->
+<div class="main-content">
+    <div class="main-wrapper">
+    <div class="card">
+
+        <h1>Deepfake Detection System</h1>
+        {% if session.get('username') %}
+        <p>Welcome, {{ session['user'] }}</p>
+        {% endif %}
+
+        <p class="subtitle">Detect AI-generated media using deep learning</p>
+
+        <input type="file" id="fileInput" accept="image/*,video/*">
+        <p id="fileName"></p>
+
+        <!-- PREVIEW BOX -->
+        <div class="preview-container">
+
+           <video id="videoPreview" controls autoplay muted playsinline></video>
+            <img id="imagePreview"/>
+        </div>
+
+        <!-- BUTTON AB BAHAR AA GAYA -->
+        <button id="analyzeBtn" class="btn">Analyze</button>
+
+        <p id="loading" style="display:none;">Analyzing...</p>
+
+        <div id="result" class="result-box" style="display:none;">
+            <p id="prediction"></p>
+        </div>
+
+    </div>
+</div>
+
+<!-- HOW TO USE -->
+<div class="how-use-box">
+    <h2>How to Use</h2>
+
+    <div class="step-item">
+        <span class="icon">📤</span>
+        <div>
+            <h3>Upload File</h3>
+            <p>Select image or video from your device.</p>
+        </div>
+    </div>
+
+    <div class="step-item">
+        <span class="icon">🔍</span>
+        <div>
+            <h3>Start Analysis</h3>
+            <p>Click analyze to run AI deepfake detection.</p>
+        </div>
+    </div>
+
+    <div class="step-item">
+        <span class="icon">📄</span>
+        <div>
+            <h3>View Result</h3>
+            <p>Check real or fake prediction with confidence score.</p>
+        </div>
+    </div>
+
+    <div class="step-item">
+        <span class="icon">📥</span>
+        <div>
+            <h3>Download & Share</h3>
+            <p>Save or share results for awareness.</p>
+        </div>
+    </div>
+</div>
+
+<!-- LOGIN POPUP -->
+<div id="loginModal" class="login-modal">
+
+    <div class="login-box">
+        <h2>Login</h2>
+
+        <button class="google-btn" onclick="googleLogin()">
+            Login with Google
+        </button>
+
+        <br><br>
+
+        <button class="close-btn" onclick="closeLogin()">Close</button>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

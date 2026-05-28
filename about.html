@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="back-btn" onclick="goBack()">←</div>
+
+<div class="container" style="margin-top:60px;"> 
+    <h1>About Us</h1>
+    <p>
+This project is a Deepfake Detection System designed to identify manipulated and AI-generated media content.
+</p>
+
+<p>
+With the rapid advancement of artificial intelligence, creating fake videos and images has become easier and more realistic.
+This system aims to address that challenge by providing a reliable way to detect such content.
+</p>
+
+<p>
+The application allows users to upload images or videos and analyze them using machine learning techniques.
+It helps in identifying whether the media is real or fake along with a confidence score.
+</p>
+
+<p>
+The system is designed with a simple and user-friendly interface so that anyone can use it easily.
+</p>
+
+<p>
+This project focuses on improving digital security and spreading awareness about deepfake technology.
+It can be useful for students, researchers, journalists, and general users.
+</p>
+
+<p>
+The backend is built using Flask, while the frontend uses HTML, CSS, and JavaScript.
+</p>
+
+<p>
+In the future, this system can be enhanced with advanced AI models and real-time detection capabilities.
+ </p>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

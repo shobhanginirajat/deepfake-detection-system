@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Tools - Image Detection</h1>
+
+    <form action="/analyze" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <br><br>
+        <button class="btn analyze">Analyze</button>
+    </form>
+</div>
+
+</body>
+</html>

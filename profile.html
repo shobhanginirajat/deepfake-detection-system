@@ -1,0 +1,25 @@
+{% include 'navbar.html' %}
+
+<div class="profile-container">
+
+    <!-- TOP BAR -->
+    <div class="profile-header">
+        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="profile-pic">
+
+        <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+
+        <a href="/edit-profile">
+            <button class="edit-btn">Edit</button>
+        </a>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="profile-card">
+
+        <div class="profile-card">
+            <p><span class="icon">📞</span> <b>Phone:</b> {{ user.phone }}</p>
+            <p><span class="icon">📅</span> <b>Birth Date:</b> {{ user.birth_date }}</p>
+            <p><span class="icon">✉️</span> <b>Email:</b> {{ user.email }}</p>
+            <p><span class="icon">🔒</span> <b>Password:</b> *******</p>
+        </div>
+    </div>
